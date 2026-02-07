@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cute Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff6fb;
+      text-align: center;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .question {
+      margin-bottom: 20px;
+      text-align: left;
+      display: inline-block;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #ff7eb3;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ff4f9a;
+    }
+
+    img {
+      width: 120px;
+      margin: 10px;
+      border-radius: 15px;
+      transition: transform 0.3s;
+    }
+
+    img:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+<div id="level1">
+  <h2>Hi there 💕</h2>
+
+  <div class="question">
+    <p>1. When did we first talk?</p>
+    <label><input type="radio" name="q1"> By destiny ✨</label><br>
+    <label><input type="radio" name="q1"> On a random day</label><br>
+    <label><input type="radio" name="q1"> I don't remember 🙈</label>
+  </div>
+
+  <div class="question">
+    <p>2. Who loves more?</p>
+    <label><input type="radio" name="q2"> Me 😌</label><br>
+    <label><input type="radio" name="q2"> You ❤️</label><br>
+    <label><input type="radio" name="q2"> Both equally 💞</label>
+  </div>
+
+  <br>
+  <button onclick="goToLevel2()">Unlock Level 2 🔓</button>
+</div>
+
+<!-- Level 2 -->
+<div id="level2" class="hidden">
+  <h2>Our Memories 📸</h2>
+  <p>Every picture here is special 💗</p>
+
+  <div class="photos">
+    <img src="photo1.jpg" alt="Photo 1">
+    <img src="photo2.jpg" alt="Photo 2">
+    <img src="photo3.jpg" alt="Photo 3">
+  </div>
+</div>
+
+<script>
+  function goToLevel2() {
+    const q1Answered = document.querySelector('input[name="q1"]:checked');
+    const q2Answered = document.querySelector('input[name="q2"]:checked');
+
+    if (!q1Answered || !q2Answered) {
+      alert("Answer both questions first 💕");
+      return;
+    }
+
+    document.getElementById("level1").classList.add("hidden");
+    document.getElementById("level2").classList.remove("hidden");
+  }
+</script>
+
+</body>
+</html>
